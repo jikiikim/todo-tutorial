@@ -13,6 +13,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
+const BADGE_CLASS =
+  "shrink-0 rounded-full border px-2 py-0.5 text-[0.625rem] font-medium leading-none";
+
 interface TodoItemProps {
   todo: Todo;
   onToggle: (id: string) => void;
@@ -99,22 +102,12 @@ export function TodoItem({ todo, onToggle, onDelete, onEdit }: TodoItemProps) {
       )}
 
       {category && (
-        <span
-          className={cn(
-            "shrink-0 rounded-full border px-2 py-0.5 text-[0.625rem] font-medium leading-none",
-            category.badgeClass
-          )}
-        >
+        <span className={cn(BADGE_CLASS, category.badgeClass)}>
           {category.label}
         </span>
       )}
 
-      <span
-        className={cn(
-          "shrink-0 rounded-full border px-2 py-0.5 text-[0.625rem] font-medium leading-none",
-          priority.badgeClass
-        )}
-      >
+      <span className={cn(BADGE_CLASS, priority.badgeClass)}>
         {priority.label}
       </span>
 
